@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fajar Jaya Putra - World Class Education</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&family=Fredoka:wght@500;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/scrollreveal"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        fajar: {
+                            blue: '#1e3a8a',
+                            yellow: '#facc15',
+                            maroon: '#800000',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body { 
+            font-family: 'Plus Jakarta Sans', sans-serif; 
+            background-color: #f8fafc;
+            color: #1e293b;
+            overflow-x: hidden;
+        }
+        .font-kids { font-family: 'Fredoka', sans-serif; }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        
+        .main-container {
+            max-width: 1440px;
+            margin: 0 auto;
+            background: white;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.05);
+        }
+
+        .gradient-maroon {
+            background: linear-gradient(135deg, #800000 0%, #a00000 100%);
+        }
+
+        .card-program {
+            min-width: 300px;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .team-card:hover img {
+            transform: scale(1.1);
+        }
+
+        #classModal.active {
+            display: flex;
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        .ppt-animate {
+            animation: pptZoom 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) both;
+        }
+
+        @keyframes pptZoom {
+            from { opacity: 0; transform: scale(0.8) translateY(30px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-slate-100">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 gradient-maroon rounded-xl flex items-center justify-center text-white font-bold shadow-lg">FJP</div>
+                <span class="font-black text-xl tracking-tighter text-blue-900 uppercase">Fajar Jaya Putra</span>
+            </div>
+            <div class="hidden md:flex gap-8 items-center font-bold text-sm text-slate-600">
+                <a href="#programs" class="hover:text-fajar-maroon transition-colors">Program</a>
+                <a href="#about" class="hover:text-fajar-maroon transition-colors">Tentang</a>
+                <a href="#team" class="hover:text-fajar-maroon transition-colors">Tim</a>
+                <button onclick="openContactModal()" class="bg-fajar-yellow px-6 py-2 rounded-full text-blue-900 shadow-md hover:scale-105 transition-all">DAFTAR</button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="main-container">
+        
+        <!-- HERO SECTION -->
+        <header class="relative p-8 md:p-20 text-white overflow-hidden min-h-[650px] flex items-center bg-blue-900">
+            <div class="absolute inset-0 z-0">
+                <img src="https://images.unsplash.com/photo-1523050853063-915894612264?auto=format&fit=crop&w=1920&q=80" 
+                     class="w-full h-full object-cover opacity-30">
+                <div class="absolute inset-0 bg-gradient-to-r from-blue-950 via-blue-900/80 to-transparent"></div>
+            </div>
+
+            <div class="relative z-20 max-w-2xl animate__animated animate__fadeInLeft">
+                <span class="bg-fajar-maroon px-4 py-1 rounded-full text-xs font-bold tracking-widest border border-white/20 uppercase">World Class Education</span>
+                <h1 class="text-5xl md:text-7xl font-black mt-6 leading-tight font-kids">Masa Depan Cerah Dimulai Di Sini.</h1>
+                <p class="mt-6 text-blue-100 text-lg opacity-90 max-w-lg leading-relaxed">
+                    Pusat pendidikan terpadu di Blitar Raya dengan kurikulum internasional untuk mengembangkan potensi terbaik putra-putri Anda.
+                </p>
+
+                <div class="mt-10 flex flex-wrap gap-4">
+                    <button onclick="document.getElementById('programs').scrollIntoView({behavior:'smooth'})" class="bg-fajar-yellow text-blue-900 px-8 py-4 rounded-2xl font-bold hover:scale-105 transition-transform shadow-xl">Eksplor Program</button>
+                    <button onclick="openContactModal()" class="bg-white/10 backdrop-blur-md border border-white/20 px-8 py-4 rounded-2xl font-bold hover:bg-white/20 transition-all">Hubungi Kami</button>
+                </div>
+            </div>
+            <div class="absolute top-0 right-0 w-1/2 h-full bg-yellow-400/5 skew-x-12 translate-x-20 z-10"></div>
+        </header>
+
+        <!-- PROGRAM SECTION -->
+        <section id="programs" class="py-20 px-6 md:px-12 bg-white overflow-hidden">
+            <div class="flex justify-between items-end mb-12">
+                <div class="reveal-top">
+                    <h2 class="text-4xl font-black text-blue-900 font-kids">Program Unggulan</h2>
+                    <p class="text-slate-400 mt-2">Kurikulum yang dirancang khusus untuk tumbuh kembang anak.</p>
+                </div>
+                <div class="hidden md:flex gap-3">
+                    <button id="slideLeft" class="w-12 h-12 border-2 border-slate-100 rounded-full flex items-center justify-center cursor-pointer hover:bg-fajar-maroon hover:text-white transition-all">←</button>
+                    <button id="slideRight" class="w-12 h-12 border-2 border-slate-100 rounded-full flex items-center justify-center cursor-pointer hover:bg-fajar-maroon hover:text-white transition-all">→</button>
+                </div>
+            </div>
+
+            <div id="scrollContainer" class="flex overflow-x-auto gap-8 pb-10 hide-scrollbar snap-x scroll-smooth">
+                <!-- Aruna -->
+                <div class="card-program snap-center">
+                    <div class="bg-purple-600 p-8 rounded-[40px] h-[420px] flex flex-col justify-between text-white shadow-xl">
+                        <div class="w-14 h-14 bg-white/20 rounded-2xl flex items-center justify-center text-3xl backdrop-blur-md">🎵</div>
+                        <div>
+                            <h4 class="text-3xl font-kids uppercase">Aruna</h4>
+                            <p class="mt-2 text-sm opacity-90">Seni musik dan harmoni untuk mengasah kepekaan kreativitas ekspresi diri.</p>
+                            <button onclick="openModal('Aruna', 'Program seni musik untuk mengasah kepekaan nada dan ritme.', '#', 'https://images.unsplash.com/photo-1511379938547-c1f69419868d?w=600')" class="mt-6 w-full py-4 bg-white text-purple-700 rounded-2xl font-bold text-xs uppercase">Detail Kelas</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sempoa -->
+                <div class="card-program snap-center">
+                    <div class="bg-red-600 p-8 rounded-[40px] h-[420px] flex flex-col justify-between text-white shadow-xl relative overflow-hidden">
+                        <div class="absolute bottom-0 right-0 w-32 h-32 bg-red-700 rounded-tl-[100px] -mr-4 -mb-4"></div>
+                        <div class="relative z-10 w-14 h-14 bg-white/20 rounded-2xl flex items-center justify-center text-3xl backdrop-blur-md">🧮</div>
+                        <div class="relative z-10">
+                            <h4 class="text-3xl font-kids uppercase">Sempoa</h4>
+                            <p class="mt-2 text-sm opacity-90">Metode hitung cepat untuk melatih konsentrasi otak kanan-kiri.</p>
+                            <button onclick="openModal('Sempoa', 'Melatih kecepatan berhitung dan daya ingat secara maksimal.', '#', 'https://images.unsplash.com/photo-1594608661623-aa0bd3a69d98?w=600')" class="mt-6 w-full py-4 bg-white text-red-700 rounded-2xl font-bold text-xs uppercase">Detail Kelas</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Robotik -->
+                <div class="card-program snap-center">
+                    <div class="bg-blue-600 p-8 rounded-[40px] h-[420px] flex flex-col justify-between text-white shadow-xl relative overflow-hidden">
+                        <div class="absolute top-0 right-0 w-24 h-24 bg-fajar-yellow rounded-bl-[100px]"></div>
+                        <div class="relative z-10 w-14 h-14 bg-white/20 rounded-2xl flex items-center justify-center text-3xl backdrop-blur-md">🤖</div>
+                        <div class="relative z-10">
+                            <h4 class="text-3xl font-kids uppercase">Robotik</h4>
+                            <p class="mt-2 text-sm opacity-90">Eksplorasi dunia STEM, coding, dan rakitan mesin masa depan.</p>
+                            <button onclick="openModal('Robotik', 'Mempelajari perakitan robot dan dasar pemrograman nyata.', '#', 'https://images.unsplash.com/photo-1561557944-6e7860d1a7eb?w=600')" class="mt-6 w-full py-4 bg-white text-blue-700 rounded-2xl font-bold text-xs uppercase">Detail Kelas</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Matematika -->
+                <div class="card-program snap-center">
+                    <div class="bg-emerald-500 p-8 rounded-[40px] h-[420px] flex flex-col justify-between text-white shadow-xl relative overflow-hidden">
+                        <div class="relative z-10 w-14 h-14 bg-white/20 rounded-2xl flex items-center justify-center text-3xl backdrop-blur-md">📐</div>
+                        <div class="relative z-10">
+                            <h4 class="text-3xl font-kids uppercase">Matematika</h4>
+                            <p class="mt-2 text-sm opacity-90">Membangun logika berpikir yang kuat melalui metode ceria.</p>
+                            <button onclick="openModal('Matematika', 'Mengubah ketakutan terhadap angka menjadi kecintaan melalui logika.', '#', 'https://images.unsplash.com/photo-1509228468518-180dd4864904?w=600')" class="mt-6 w-full py-4 bg-white text-emerald-700 rounded-2xl font-bold text-xs uppercase">Detail Kelas</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- English -->
+                <div class="card-program snap-center">
+                    <div class="bg-fajar-maroon p-8 rounded-[40px] h-[420px] flex flex-col justify-between text-white shadow-xl">
+                        <div class="w-14 h-14 bg-white/20 rounded-2xl flex items-center justify-center text-3xl backdrop-blur-md">🇬🇧</div>
+                        <div>
+                            <h4 class="text-3xl font-kids uppercase">English</h4>
+                            <p class="mt-2 text-sm opacity-90">Kuasai komunikasi bahasa internasional dengan percaya diri.</p>
+                            <button onclick="openModal('English', 'Fokus pada percakapan aktif dan kepercayaan diri berbicara.', '#', 'https://images.unsplash.com/photo-1543165796-5426273eaab3?w=600')" class="mt-6 w-full py-4 bg-fajar-yellow text-blue-900 rounded-2xl font-bold text-xs uppercase">Detail Kelas</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ABOUT SECTION -->
+        <section id="about" class="py-24 px-6 md:px-20 bg-slate-50 lg:rounded-[80px] mx-0 md:mx-4 my-10 overflow-hidden">
+            <div class="flex flex-col lg:flex-row items-center gap-16">
+                <div class="lg:w-1/2 reveal-left relative">
+                    <img src="https://images.unsplash.com/photo-1523050353091-f11bc870e959?w=800" class="rounded-[50px] shadow-2xl object-cover h-[500px] w-full">
+                </div>
+                <div class="lg:w-1/2 reveal-right">
+                    <span class="text-fajar-maroon font-black text-xs uppercase tracking-[0.4em]">Tentang Kami</span>
+                    <h2 class="text-4xl md:text-5xl font-black text-blue-900 mt-4 leading-tight font-kids">Membentuk Karakter & Prestasi Global.</h2>
+                    <p class="mt-8 text-slate-500 leading-relaxed text-lg italic">"Tugas kami adalah menyinari jalan potensi anak melalui pendidikan yang holistik di Blitar Raya."</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- OUR TEAM SECTION -->
+        <section id="team" class="py-24 px-6 md:px-12">
+            <div class="text-center mb-16 reveal-top">
+                <h2 class="text-4xl font-black text-blue-900 font-kids">Tim Pengajar Kami</h2>
+                <p class="text-slate-400 mt-4 max-w-xl mx-auto">Para profesional yang berdedikasi tinggi untuk pendidikan terbaik.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="team-card reveal-bottom rounded-[40px] overflow-hidden bg-white shadow-lg">
+                    <img src="https://i.pravatar.cc/400?u=1" class="w-full h-72 object-cover transition-transform duration-500">
+                    <div class="p-6">
+                        <p class="text-fajar-maroon font-bold text-xs uppercase">Kepala Sekolah</p>
+                        <h4 class="text-blue-900 font-black text-xl">Dr. Fajar</h4>
+                    </div>
+                </div>
+                <div class="team-card reveal-bottom rounded-[40px] overflow-hidden bg-white shadow-lg" style="transition-delay: 0.1s;">
+                    <img src="https://i.pravatar.cc/400?u=2" class="w-full h-72 object-cover transition-transform duration-500">
+                    <div class="p-6">
+                        <p class="text-fajar-maroon font-bold text-xs uppercase">Lead Tutor</p>
+                        <h4 class="text-blue-900 font-black text-xl">Ms. Sarah</h4>
+                    </div>
+                </div>
+                <div class="team-card reveal-bottom rounded-[40px] overflow-hidden bg-white shadow-lg" style="transition-delay: 0.2s;">
+                    <img src="https://i.pravatar.cc/400?u=3" class="w-full h-72 object-cover transition-transform duration-500">
+                    <div class="p-6">
+                        <p class="text-fajar-maroon font-bold text-xs uppercase">Koordinator</p>
+                        <h4 class="text-blue-900 font-black text-xl">Mr. Kevin</h4>
+                    </div>
+                </div>
+                <div class="team-card reveal-bottom rounded-[40px] overflow-hidden bg-white shadow-lg" style="transition-delay: 0.3s;">
+                    <img src="https://i.pravatar.cc/400?u=4" class="w-full h-72 object-cover transition-transform duration-500">
+                    <div class="p-6">
+                        <p class="text-fajar-maroon font-bold text-xs uppercase">Tutor Bahasa</p>
+                        <h4 class="text-blue-900 font-black text-xl">Ms. Linda</h4>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FOOTER -->
+        <footer class="bg-slate-900 pt-20 pb-10 px-8 md:px-20 text-white">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-16 mb-16">
+                <div>
+                    <h4 class="text-2xl font-black font-kids tracking-tighter">FAJAR JAYA PUTRA</h4>
+                    <p class="mt-6 text-slate-400 text-sm">Pusat pendidikan terpercaya di Blitar untuk kecerdasan anak.</p>
+                </div>
+                <div class="grid grid-cols-2 gap-8 text-slate-400 text-sm">
+                    <div>
+                        <h5 class="font-bold mb-6 text-fajar-yellow uppercase text-xs">Akses</h5>
+                        <ul class="space-y-4">
+                            <li><a href="#programs">Program</a></li>
+                            <li><a href="#about">Tentang</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h5 class="font-bold mb-6 text-fajar-yellow uppercase text-xs">Hubungi</h5>
+                        <ul class="space-y-4">
+                            <li>Blitar, Jawa Timur</li>
+                            <li>+62 812-3456-7890</li>
+                        </ul>
+                    </div>
+                </div>
+                <div>
+                    <h5 class="font-bold mb-6 text-fajar-yellow uppercase text-xs">Social</h5>
+                    <div class="flex gap-4">
+                        <div class="w-10 h-10 bg-slate-800 rounded-full flex items-center justify-center hover:bg-fajar-maroon cursor-pointer">IG</div>
+                        <div class="w-10 h-10 bg-slate-800 rounded-full flex items-center justify-center hover:bg-fajar-maroon cursor-pointer">FB</div>
+                    </div>
+                </div>
+            </div>
+            <div class="pt-10 border-t border-slate-800 flex flex-col md:flex-row justify-between items-center gap-6">
+                <p class="text-[10px] text-slate-500 font-bold tracking-[0.2em]">DEVELOPED BY THE FALLEN_BLITAR</p>
+                <p class="text-[10px] text-slate-500 uppercase tracking-widest">© 2026 Fajar Jaya Putra. Blitar Raya.</p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- MODAL -->
+    <div id="classModal" class="fixed inset-0 z-[100] hidden items-center justify-center p-4 bg-blue-950/90 backdrop-blur-md">
+        <div id="modalContent" class="bg-white rounded-[40px] max-w-lg w-full p-8 md:p-10 shadow-2xl relative">
+            <button onclick="closeModal()" class="absolute top-6 right-6 w-10 h-10 flex items-center justify-center rounded-full bg-slate-100 text-slate-500 hover:bg-red-500 hover:text-white transition-all z-10">✕</button>
+            <div class="w-full h-52 bg-slate-100 rounded-[30px] overflow-hidden mb-8">
+                <img id="modalImage" src="" class="w-full h-full object-cover">
+            </div>
+            <h3 id="modalTitle" class="text-3xl font-black text-blue-900 font-kids uppercase mb-4"></h3>
+            <p id="modalDescription" class="text-slate-500 leading-relaxed mb-8 text-md"></p>
+            <div class="flex flex-col gap-3">
+                <a id="modalLink" href="https://wa.me/6281234567890" target="_blank" class="w-full py-4 bg-fajar-yellow text-blue-900 text-center rounded-2xl font-black shadow-lg hover:scale-105 transition-transform uppercase text-sm">Daftar Via WhatsApp</a>
+                <button onclick="closeModal()" class="w-full py-4 text-slate-400 font-bold text-sm">KEMBALI</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        ScrollReveal().reveal('.reveal-top', { origin: 'top', distance: '30px', duration: 1000 });
+        ScrollReveal().reveal('.reveal-bottom', { origin: 'bottom', distance: '30px', duration: 1000, interval: 100 });
+        ScrollReveal().reveal('.reveal-left', { origin: 'left', distance: '50px', duration: 1000 });
+        ScrollReveal().reveal('.reveal-right', { origin: 'right', distance: '50px', duration: 1000 });
+
+        const modal = document.getElementById('classModal');
+        const modalContent = document.getElementById('modalContent');
+        const mTitle = document.getElementById('modalTitle');
+        const mDesc = document.getElementById('modalDescription');
+        const mImg = document.getElementById('modalImage');
+
+        function openModal(title, description, link, imageUrl) {
+            mTitle.innerText = title;
+            mDesc.innerText = description;
+            mImg.src = imageUrl;
+            modal.classList.add('active');
+            modalContent.classList.add('ppt-animate');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function openContactModal() {
+            openModal('Hubungi Kami', 'Hubungi admin kami untuk pendaftaran di Blitar Raya.', '#', 'https://images.unsplash.com/photo-1523240795612-9a054b0db644?w=600');
+        }
+
+        function closeModal() {
+            modal.classList.remove('active');
+            modalContent.classList.remove('ppt-animate');
+            document.body.style.overflow = 'auto';
+        }
+
+        const container = document.getElementById('scrollContainer');
+        document.getElementById('slideRight').onclick = () => container.scrollBy({ left: 350, behavior: 'smooth' });
+        document.getElementById('slideLeft').onclick = () => container.scrollBy({ left: -350, behavior: 'smooth' });
+
+        window.onclick = (e) => { if (e.target == modal) closeModal(); }
+    </script>
+</body>
+</html>
